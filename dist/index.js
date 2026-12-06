@@ -1,7 +1,0 @@
-"use strict";var b=function(e,r){return function(){try{return r||e((r={exports:{}}).exports,r),r.exports}catch(a){throw (r=0, a)}};};var g=b(function(V,d){
-var P=require('@stdlib/assert-is-plain-object/dist'),q=require('@stdlib/assert-has-own-property/dist'),h=require('@stdlib/assert-is-nonnegative-integer/dist').isPrimitive,x=require('@stdlib/assert-is-finite/dist').isPrimitive,o=require('@stdlib/error-tools-fmtprodmsg/dist');function E(e,r){return P(r)?q(r,"iter")&&(e.iter=r.iter,!h(r.iter))?new TypeError(o('0e92t',"iter",r.iter)):q(r,"tol")&&(e.tol=r.tol,!x(r.tol)||r.tol<=0)?new TypeError(o('0e94R',"tol",r.tol)):null:new TypeError(o('0e92V',r));}d.exports=E
-});var N=b(function(D,p){
-var O=require('@stdlib/assert-is-iterator-like/dist'),T=require('@stdlib/math-base-special-abs/dist'),k=require('@stdlib/constants-float64-eps/dist'),c=require('@stdlib/math-base-assert-is-nan/dist'),w=require('@stdlib/assert-is-number/dist').isPrimitive,y=require('@stdlib/error-tools-fmtprodmsg/dist'),I=g(),m=1e-50;function j(e){var r,a,f,n,u,v,i,t,l,s;if(!O(e))throw new TypeError(y('0e93w',e));if(a={iter:1e308,tol:k},arguments.length>1&&(f=I(a,arguments[1]),f))throw f;if(u=e.next(),u.done)return null;if(n=u.value,!w(n)||c(n))return n;for(t=n,t===0&&(t=m),v=t,i=0,s=1;s<a.iter&&(u=e.next(),!u.done);){if(s+=1,l=u.value,!w(l)||c(l)){t=NaN;break}if(i+=l,i===0&&(i=m),v=l+1/v,v===0&&(v=m),i=1/i,r=v*i,t*=r,T(r-1)<=a.tol)break}return s<=1?n:t}p.exports=j
-});var C=N();module.exports=C;
-/** @license Apache-2.0 */
-//# sourceMappingURL=index.js.map
